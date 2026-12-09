@@ -457,3 +457,46 @@ a.date-tab, a.venue-tab { display: inline-block; }
 .official-resource-links strong { color: var(--text); }
 .official-resource-links a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 680px) { .official-resource-links { margin: 14px 12px; align-items: flex-start; flex-direction: column; } }
+
+
+/* 合成(シミュレーション)データであることの注記 */
+.synthetic-notice {
+  margin: 12px 0 16px; padding: 10px 14px; border: 1px solid #d9a441;
+  border-left: 4px solid #d9a441; border-radius: 8px;
+  background: rgba(217, 164, 65, 0.12); color: var(--text); font-size: 0.85rem; line-height: 1.6;
+}
+.synthetic-notice strong { color: #d9a441; margin-right: 6px; }
+
+/* 無料ツール */
+.tool-form { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+.tool-form label { display: inline-flex; gap: 6px; align-items: center; font-size: 0.9rem; }
+.tool-form input { width: 7.5em; padding: 4px 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg-panel); color: var(--text); }
+.tool-form input[type="text"] { width: 12em; }
+.tool-result { flex-basis: 100%; margin: 4px 0 0; padding: 8px 12px; border-radius: 8px; background: rgba(128, 128, 128, 0.12); font-weight: 600; line-height: 1.6; }
+
+/* ---- アプリ紹介バナー (トップ・目立たせる) ---- */
+.app-site-banner {
+  grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center;
+  justify-content: space-between; gap: 1rem 1.5rem; margin: 1rem 0 1.25rem;
+  padding: 1.1rem 1.4rem; border: 3px solid var(--accent2); border-radius: 18px;
+  background: linear-gradient(135deg, #3a2a6b 0%, #1c2940 75%);
+  box-shadow: 0 6px 0 rgba(255, 202, 40, .35);
+}
+.app-site-banner__body { flex: 1 1 18rem; min-width: 0; }
+.app-site-banner__badge {
+  display: inline-block; padding: .1rem .6rem; border-radius: 999px;
+  background: #ec407a; color: #fff; font-size: .75rem; font-weight: 700;
+}
+.app-site-banner h2 { margin: .35rem 0 .25rem; font-size: 1.2rem; color: #fff; }
+.app-site-banner p { margin: 0; font-size: .9rem; color: var(--text-dim); }
+.app-site-banner__cta {
+  display: flex; flex-direction: column; align-items: center; flex: 0 0 auto;
+  padding: .7rem 1.6rem; border-radius: 999px; background: var(--accent2);
+  color: #1b1530 !important; font-weight: 700; font-size: 1.05rem; text-decoration: none;
+  box-shadow: 0 4px 0 #b9892a; transition: transform .15s, background .15s;
+}
+.app-site-banner__cta:hover { background: #fff; transform: translateY(-2px); }
+.app-site-banner__host { font-size: .72rem; font-weight: 500; opacity: .75; }
+@media (max-width: 600px) {
+  .app-site-banner__cta { width: 100%; box-sizing: border-box; }
+}

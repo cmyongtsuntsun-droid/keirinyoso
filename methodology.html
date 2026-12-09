@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><base href="/"><link rel="alternate" hreflang="ja" href="https://keirinyoso.adult-bank.jp/methodology"><link rel="alternate" hreflang="x-default" href="https://keirinyoso.adult-bank.jp/methodology">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>調査・集計方法 — データの種類と合成データの作り方 | KEIRIN AI 予想</title>
+  <meta name="description" content="KEIRIN AI 予想が使うデータの種類（実データ・合成データ・概算値）、合成データの生成方法、モデルと評価方法、限界を説明します。">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://keirinyoso.adult-bank.jp/methodology">
+  <meta name="theme-color" content="#0d1421">
+  <!-- Favicon -->
+  <link rel="icon" href="/images/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/images/favicon.ico">
+  <!-- OGP -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KEIRIN AI 予想">
+  <meta property="og:title" content="調査・集計方法 — データの種類と合成データの作り方 | KEIRIN AI 予想">
+  <meta property="og:description" content="KEIRIN AI 予想が使うデータの種類（実データ・合成データ・概算値）、合成データの生成方法、モデルと評価方法、限界を説明します。">
+  <meta property="og:url" content="https://keirinyoso.adult-bank.jp/methodology">
+  <meta property="og:image" content="https://keirinyoso.adult-bank.jp/images/ogp.png">
+  <meta property="og:image:width" content="1731">
+  <meta property="og:image:height" content="909">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="調査・集計方法 — データの種類と合成データの作り方 | KEIRIN AI 予想">
+  <meta name="twitter:description" content="KEIRIN AI 予想が使うデータの種類（実データ・合成データ・概算値）、合成データの生成方法、モデルと評価方法、限界を説明します。">
+  <meta name="twitter:image" content="https://keirinyoso.adult-bank.jp/images/ogp.png">
+  <link rel="preconnect" href="https://www.googletagmanager.com">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZE52VYWEKQ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-ZE52VYWEKQ');
+  </script>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/casual.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&amp;display=swap">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "url": "https://keirinyoso.adult-bank.jp/methodology.html", "name": "調査・集計方法", "inLanguage": "ja"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://keirinyoso.adult-bank.jp/"}, {"@type": "ListItem", "position": 2, "name": "調査・集計方法", "item": "https://keirinyoso.adult-bank.jp/methodology.html"}]}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="logo"><a href="/" class="logo-link">🚴 KEIRIN <span>AI</span> 予想</a></h1>
+      <p class="tagline">調査・集計方法</p>
+    </div>
+  </header>
+
+  <nav class="container racer-toolbar" aria-label="パンくず">
+    <a href="/" class="back-link">← 本日の予想</a>
+  </nav>
+  <main class="container">
+    <article class="racer-profile">
+      <div class="racer-head"><h2>調査・集計方法</h2><p class="dim">データの種類・生成方法・評価方法・限界</p></div>
+    </article>
+    <section class="panel">
+      <h2>1. データの種類</h2>
+      <p>本サイトのデータは、実データ・合成データ・概算値に分かれます。
+        出走表や結果は実際の開催のものではありません。</p>
+      <table class="entries"><thead><tr><th>項目</th><th>種別</th><th>出典・生成方法</th></tr></thead><tbody><tr><td>競輪場名・本日の開催グレード</td><td>実データ</td><td>KEIRIN.JP の公開情報</td></tr><tr><td>選手マスタ（級班・脚質・競走得点・決まり手回数・バック回数）</td><td>実データ</td><td>KEIRIN.JP の公開情報</td></tr><tr><td>出走選手の組み合わせ・車番・ライン構成</td><td>合成</td><td>シミュレーションで生成</td></tr><tr><td>着順・3連単払戻・天候・風速</td><td>合成</td><td>シミュレーションで生成</td></tr><tr><td>43競輪場のバンク周長・直線距離</td><td>概算値</td><td>デモ用の概算値（公式値ではありません）</td></tr></tbody></table>
+      <p class="dim">このページの出走選手・車番・ライン構成・AI解説はシミュレーションで生成した架空の出走表であり、実際の開催の出走表・結果ではありません。競輪場・グレードと選手の級班・競走得点などの基本情報のみKEIRIN.JPの公開情報に基づきます。</p>
+    </section>
+    <section class="panel">
+      <h2>2. 合成データの作り方</h2>
+      <p>選手の潜在能力は競走得点から逆算します（得点 ≒ 100 + 13 × 能力値）。
+        1日ごとに選手を会場へ重複なく割り当て、レースごとに出走者を選んでラインを編成し、
+        先頭・番手・三番手・単騎の役割補正、脚質とバンクの相性、車番、乱数のノイズを
+        加えて着順を決めます。3連単の払戻は Plackett-Luce モデルで決着確率を求め、
+        控除率25%を反映して算出しています。</p>
+    </section>
+    <section class="panel">
+      <h2>3. モデル</h2>
+      <p>LightGBM の LambdaRank で、レース内の順位付けを学習します。特徴量は
+        25個で、ライン内の役割・ライン人数・先頭のバック回数を含みます。
+        詳しくは<a href="/model.html">AIモデル解説</a>を参照してください。</p>
+    </section>
+    <section class="panel">
+      <h2>4. 評価方法</h2>
+      <p>学習用と評価用は日付で分け、評価用の期間は学習期間より後にしています。
+        指標は NDCG@1〜3 と、3連単の本命1点買いを毎レース100円で続けた場合の的中率・
+        回収率です。モデルバージョンごとの値と期間は<a href="/changelog.html">更新履歴</a>
+        に追記しています。</p>
+      <p class="dim">バックテストはシミュレーション生成レースによる検証値であり、実際の払戻実績ではありません。</p>
+    </section>
+    <section class="panel">
+      <h2>5. 限界</h2>
+      <p>評価に使う結果が合成データのため、数値は実際のレースの予測精度や収益性を
+        示しません。特徴量の重要度も競走得点と級班に偏っており、データ生成の式が
+        そのまま再現されている可能性があります。実際の競走結果による独立した評価は
+        行っておらず、利用許諾の確認が済むまで実施しません。</p>
+    </section>
+    <section class="panel"><h2>関連ページ</h2><ul><li><a href="/data-quality.html">データ品質</a></li><li><a href="/corrections.html">訂正履歴</a></li><li><a href="/tools.html">無料ツール</a></li><li><a href="/model.html">AIモデル解説</a></li><li><a href="/changelog.html">モデル・検証値の更新履歴</a></li><li><a href="/faq.html">よくある質問</a></li></ul></section>
+  </main>
+
+  <section class="official-resource-links" aria-label="公式情報源"><strong>公式情報源</strong><span>開催情報・競技情報</span><a href="https://keirin.jp/pc/top" target="_blank" rel="noopener noreferrer">KEIRIN.JP 公式サイト</a><a href="https://www.keirin-autorace.or.jp/" target="_blank" rel="noopener noreferrer">JKA 公益財団法人JKA</a></section><footer class="site-footer">
+    <div class="container">
+      <p>本サイトの予想は機械学習モデルによる参考情報であり、的中を保証するものではありません。車券の購入は20歳以上・自己責任で。</p>
+      <p><a href="/" class="back-link">本日の予想</a>
+         <a href="/methodology.html" class="back-link">調査・集計方法</a>
+         <a href="/tools.html" class="back-link">無料ツール</a>
+         <a href="/corrections.html" class="back-link">訂正履歴</a></p>
+    </div>
+  </footer>
+  <script src="/js/common.js"></script>
+<!-- sister-links-rollout -->
+<nav aria-label="姉妹サイト" style="max-width:1100px;margin:1.5rem auto;padding:12px 16px;border-top:1px solid rgba(128,128,128,.35);font-size:.9em;" class="site-related-links">
+  <strong>テーマの近い姉妹サイト</strong>
+  <ul style="display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin:.5rem 0 0;padding-left:1.2rem;">
+    <li><a href="https://casino.adult-bank.jp/">賭博黙示録トネガワ</a></li>
+    <li><a href="https://keibadb.adult-bank.jp/">競馬データベース</a></li>
+    <li><a href="https://keibayoso.adult-bank.jp/">競馬予想データ</a></li>
+    <li><a href="https://keirindb.adult-bank.jp/">競輪データベース</a></li>
+    <li><a href="https://kyoteidb.adult-bank.jp/">競艇データベース</a></li>
+  </ul>
+</nav>
+<script src="/site-l10n.js" defer></script><script src="/keirinyoso-i18n.js" defer></script></body>
+</html>

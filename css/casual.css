@@ -1,0 +1,187 @@
+/* カジュアル・視覚重視テーマ (style.css の後に読み込んで上書きする)
+   - 競輪の車番カラー (白黒赤青黄緑橙桃紫) をヘッダーのリボンとバッジに使う
+   - 太い枠線 + 段差影の「ステッカー」風、丸いピル型ボタン
+   - 色は役割で使い分け: 黄=注目/操作, ピンク=本命, ミント=良い数字, 水色=情報 */
+:root {
+  --bg: #14182e;
+  --bg-panel: #1d2242;
+  --bg-card: #272d56;
+  --border: #3b4378;
+  --text: #f6f4ff;
+  --text-dim: #adb4da;
+  --accent: #4cc3ff;
+  --accent2: #ffd23f;
+  --win: #ff5d7a;
+  --place: #4cc3ff;
+  --pop-pink: #ff6fa5;
+  --pop-mint: #3ddbb0;
+  --radius: 18px;
+  --lift: 0 4px 0 rgba(0, 0, 0, .28);
+}
+
+body {
+  font-family: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Hiragino Kaku Gothic ProN",
+    "Yu Gothic", Meiryo, sans-serif;
+  font-weight: 500;
+  line-height: 1.7;
+}
+
+:focus-visible { outline: 3px solid var(--accent2); outline-offset: 2px; }
+
+/* ---- ヘッダー: 下端に車番カラー9色のリボン ---- */
+.site-header {
+  position: relative;
+  background: linear-gradient(120deg, #2b2f6b 0%, #3a2f7a 55%, #4a2d86 100%);
+  border-bottom: 0;
+  padding: 26px 0 30px;
+}
+.site-header::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 10px;
+  background: linear-gradient(90deg,
+    #f5f5f5 0 11.11%, #1a1a1a 0 22.22%, #e53935 0 33.33%, #1e88e5 0 44.44%,
+    #fdd835 0 55.55%, #43a047 0 66.66%, #fb8c00 0 77.77%, #ec407a 0 88.88%, #7e57c2 0);
+}
+.logo { font-size: 2rem; font-weight: 900; letter-spacing: .02em; }
+.tagline { font-size: .9rem; color: #d7daf5; }
+
+/* ---- タブ: 太枠のピル ---- */
+.date-tab, .venue-tab, .rt-chip, .back-link {
+  border: 2px solid var(--border); border-radius: 999px; font-weight: 700;
+  box-shadow: var(--lift); transition: transform .12s, box-shadow .12s, background .12s;
+}
+.date-tab { padding: 7px 16px; }
+.venue-tab { padding: 9px 20px; font-size: 1rem; }
+.date-tab:hover, .venue-tab:hover, .rt-chip:hover, .back-link:hover { transform: translateY(-2px); }
+.date-tab:active, .venue-tab:active, .rt-chip:active { transform: translateY(2px); box-shadow: none; }
+.date-tab.active { background: var(--accent2); border-color: var(--accent2); color: #2a2200; }
+.venue-tab.active { background: var(--pop-pink); border-color: var(--pop-pink); color: #2d0a1a; }
+.rt-chip.active { background: var(--pop-mint); border-color: var(--pop-mint); color: #06281f; }
+.back-link { padding: 8px 16px; color: var(--text); background: var(--bg-card); font-size: .9rem; }
+.racer-toolbar a.back-link:nth-of-type(4n+1) { border-color: var(--pop-mint); }
+.racer-toolbar a.back-link:nth-of-type(4n+2) { border-color: var(--accent2); }
+.racer-toolbar a.back-link:nth-of-type(4n+3) { border-color: var(--pop-pink); }
+.racer-toolbar a.back-link:nth-of-type(4n)   { border-color: var(--accent); }
+
+/* ---- 統計カード: 色分けして一目で区別 ---- */
+.stat-card {
+  border: 2px solid var(--border); border-top: 7px solid var(--c, var(--accent));
+  border-radius: var(--radius); box-shadow: var(--lift); padding: 12px 14px 10px;
+}
+.stat-card:nth-child(4n+1) { --c: var(--accent2); }
+.stat-card:nth-child(4n+2) { --c: var(--pop-pink); }
+.stat-card:nth-child(4n+3) { --c: var(--pop-mint); }
+.stat-card:nth-child(4n)   { --c: var(--accent); }
+.stat-card .value { font-size: 1.7rem; font-weight: 900; color: var(--c, var(--accent2)); }
+.stat-card .label { font-size: .8rem; color: var(--text-dim); }
+
+/* ---- 「できること」ボックス ---- */
+.summary-box {
+  border: 2px dashed var(--pop-mint); border-left-width: 2px; border-radius: var(--radius);
+  background: rgba(61, 219, 176, .07); padding: 16px 20px;
+}
+.summary-box strong { color: var(--pop-mint); font-size: 1.05rem; }
+.summary-box li { font-size: .92rem; margin: 5px 0; }
+.summary-box li::marker { color: var(--pop-mint); }
+
+/* ---- セクション見出し ---- */
+.section-title {
+  display: inline-block; font-size: 1.1rem; padding: 4px 16px; border-radius: 999px;
+  background: var(--accent2); color: #2a2200; margin: 18px 0 12px;
+}
+
+/* ---- 注目レース: ランク色つきカード ---- */
+.featured-card {
+  border: 2px solid var(--border); border-radius: var(--radius); box-shadow: var(--lift);
+  padding: 12px 14px;
+}
+.featured-card:hover { border-color: var(--accent2); transform: translateY(-3px); }
+.featured-rank { width: 32px; height: 32px; line-height: 32px; font-size: 1rem; box-shadow: 0 2px 0 rgba(0,0,0,.3); }
+.featured-card:nth-child(1) .featured-rank { background: #ffd23f; }
+.featured-card:nth-child(2) .featured-rank { background: #d9deef; }
+.featured-card:nth-child(3) .featured-rank { background: #ffa05c; }
+.featured-card:nth-child(n+4) .featured-rank { background: var(--accent); }
+.featured-prob { font-size: 1.15rem; color: var(--pop-mint); }
+
+/* ---- レースカード ---- */
+.race-card {
+  border: 2px solid var(--border); border-radius: 22px; box-shadow: 0 6px 0 rgba(0, 0, 0, .25);
+  margin-bottom: 22px;
+}
+.race-header { padding: 12px 18px; background: var(--bg-card); }
+.race-no {
+  border-radius: 12px; padding: 3px 14px; font-size: 1.15rem; font-weight: 900;
+  background: var(--accent2); color: #2a2200; box-shadow: 0 3px 0 #b9892a;
+}
+.race-grade {
+  padding: 2px 10px; border-radius: 999px; border: 2px solid var(--accent2);
+  font-size: .78rem; color: var(--accent2);
+}
+.race-pick { font-weight: 700; }
+.race-pick b { color: var(--pop-pink); }
+.race-body { padding: 14px 18px 18px; }
+
+/* ---- 出走表: 車番は丸いゼッケン、印はシール ---- */
+table.entries th { font-size: .78rem; border-bottom: 2px solid var(--border); }
+table.entries td { padding: 9px 6px; border-bottom: 1px dashed rgba(173, 180, 218, .25); }
+tr.pred-1 { background: rgba(255, 93, 122, .16); }
+tr.pred-2 { background: rgba(76, 195, 255, .13); }
+tr.pred-3 { background: rgba(255, 210, 63, .09); }
+
+.lane-badge {
+  width: 32px; height: 32px; line-height: 28px; border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, .85); font-size: 1rem; font-weight: 900;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, .35);
+}
+.lane-1 { border-color: #9aa0b5; }
+.mark { display: inline-block; min-width: 1.2em; font-size: 1.15rem; font-weight: 900; }
+.mark-1, .mark-2, .mark-3 {
+  min-width: 32px; height: 32px; line-height: 32px; border-radius: 50%; text-align: center;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, .35);
+}
+.mark-1 { background: var(--win); color: #fff; }
+.mark-2 { background: var(--place); color: #04243a; }
+.mark-3 { background: var(--accent2); color: #2a2200; }
+
+.prob-bar { height: 12px; background: #0f1330; border-radius: 999px; }
+.prob-bar i { border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--pop-mint)); }
+.prob-val { font-weight: 700; color: var(--text); }
+
+/* ---- 買い目チップ: 本線は黄色のシール ---- */
+.bet-chip { border: 2px solid var(--border); border-radius: 999px; padding: 6px 16px; box-shadow: var(--lift); }
+.bet-chip.main { background: var(--accent2); border-color: var(--accent2); color: #2a2200; }
+.bet-chip.main small { color: #5c4a00; }
+.bet-group h4 { font-size: .85rem; font-weight: 700; }
+
+/* ---- AI解説 ---- */
+.race-comment { border: 2px solid var(--border); border-left: 6px solid var(--pop-pink); border-radius: 16px; }
+.race-comment h4 { color: var(--pop-pink); font-size: .9rem; }
+
+/* ---- サイドパネル ---- */
+.panel { border: 2px solid var(--border); border-radius: var(--radius); box-shadow: var(--lift); }
+.panel h3 {
+  display: inline-block; padding: 3px 14px; border: 0; border-radius: 999px;
+  background: var(--accent); color: #04243a; font-size: .95rem; margin-bottom: 12px;
+}
+.kpi-row { border-bottom: 1px dashed rgba(173, 180, 218, .25); }
+.kpi-row b { color: var(--pop-mint); }
+.imp-bar { height: 10px; border-radius: 999px; background: #0f1330; }
+.imp-bar i { border-radius: 999px; background: linear-gradient(90deg, var(--pop-pink), var(--accent2)); }
+
+/* ---- 注意書き・バナー ---- */
+.synthetic-notice { border-radius: var(--radius); border-width: 2px; }
+.app-site-banner { border-radius: 24px; box-shadow: 0 6px 0 rgba(255, 210, 63, .4); }
+.app-site-banner__cta { font-size: 1.1rem; padding: .8rem 1.8rem; }
+
+/* ---- スマホ ---- */
+@media (max-width: 640px) {
+  .logo { font-size: 1.55rem; }
+  .site-header { padding: 18px 0 22px; }
+  .stat-card .value { font-size: 1.35rem; }
+  .race-card { border-radius: 18px; }
+  .lane-badge { width: 30px; height: 30px; line-height: 26px; }
+}
+
+/* 動きを減らす設定を尊重 */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

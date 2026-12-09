@@ -96,6 +96,14 @@
     });
   }
 
+  /* 軸選手のライン内役割ごとの解説 (render_race.py ROLE_CLAUSE と同一) */
+  var ROLE_CLAUSE = {
+    "先頭": "ライン先頭として主導権を握る展開が想定され、",
+    "番手": "ライン番手で前を追走し差しの勝機をうかがう位置で、",
+    "三番手": "ライン三番手の位置で、",
+    "単騎": "単騎で戦術的な支援を受けられない一戦で、"
+  };
+
   /* レースのAI解説テキスト (予想根拠・滞在時間向上) */
   function raceComment(race) {
     var sorted = race.entries.slice().sort(function (a, b) { return a.pred_rank - b.pred_rank; });
@@ -103,9 +111,12 @@
     var sub = sorted[1];
     var styleDesc = STYLE_DESC[ax.style] || ax.style;
     var txt = "AIは" + ax.car_no + "番 " + esc(ax.racer_name) + "(" + esc(ax.klass) +
-      "・" + styleDesc + ")を本命◎に評価。AI勝率は" + ax.win_prob.toFixed(1) + "%。";
-    if (ax.back_count) {
-      txt += "バック回数(B)" + ax.back_count + "回とラインを牽引する近況で、主導権争いの軸。";
+      "・" + styleDesc + ")を本命◎に評価。AI相対スコアは" + ax.win_prob.toFixed(1) + "%。";
+    var roleClause = ROLE_CLAUSE[ax.line_role];
+    if (roleClause) {
+      txt += roleClause + (ax.back_count
+        ? "バック回数(B)" + ax.back_count + "回の近況も踏まえた軸。"
+        : "近況のバック実績は乏しい軸。");
     }
     if (sub) {
       txt += "相手本線は" + sub.car_no + "番 " + esc(sub.racer_name) +
@@ -135,7 +146,7 @@
   function shareRace(venueName, race) {
     var ax = axisEntry(race);
     var text = venueName + " " + race.race_no + "R  AI本命◎" + ax.car_no + " " +
-      ax.racer_name + "(AI勝率" + ax.win_prob.toFixed(1) + "%)  #競輪AI予想";
+      ax.racer_name + "(AI相対スコア" + ax.win_prob.toFixed(1) + "%)  #競輪AI予想";
     var url = location.origin + location.pathname;
     if (navigator.share) {
       navigator.share({ title: "KEIRIN AI 予想", text: text, url: url }).catch(function () {});
@@ -154,9 +165,9 @@
     var cards = [
       { v: fmtDate(day.date), l: "予想対象日" },
       { v: nRaces + "R", l: "この日の予想レース数" },
-      { v: bt.win_hit_rate + "%", l: "1着的中率 (検証)" },
-      { v: bt.sanrentan_hit_rate + "%", l: "3連単的中率 (検証)" },
-      { v: bt.recovery_rate + "%", l: "3連単回収率 (検証)" }
+      { v: bt.win_hit_rate + "%", l: "1着的中率 (シミュレーション検証)" },
+      { v: bt.sanrentan_hit_rate + "%", l: "3連単的中率 (シミュレーション検証)" },
+      { v: bt.recovery_rate + "%", l: "3連単回収率 (シミュレーション検証)" }
     ];
     document.getElementById("stats-band").innerHTML = cards.map(function (c) {
       return '<div class="stat-card"><div class="value">' + esc(c.v) +
@@ -253,7 +264,7 @@
       "</div>" +
       '<div class="race-body"><table class="entries"><thead><tr>' +
       "<th>車番</th><th>AI印</th><th>選手</th><th>競走<br>得点</th><th>直近<br>勝率</th>" +
-      "<th>2連<br>対率</th><th>脚質</th><th>B</th><th>位置</th><th>AI勝率</th>" +
+      "<th>2連<br>対率</th><th>脚質</th><th>B</th><th>位置</th><th>AI相対<br>スコア</th>" +
       "</tr></thead><tbody>" +
       race.entries.map(entryRow).join("") +
       "</tbody></table>" + raceCommentBlock(race) + betChips(race.bets) +
@@ -309,7 +320,7 @@
   function renderBacktest() {
     var bt = DATA.backtest;
     document.getElementById("backtest-panel").innerHTML =
-      "<h3>バックテスト実績</h3>" +
+      "<h3>バックテスト (シミュレーション検証)</h3>" +
       '<div class="kpi-row"><span>検証レース数</span><b>' + bt.n_races + "R</b></div>" +
       '<div class="kpi-row"><span>1着的中率</span><b>' + bt.win_hit_rate + "%</b></div>" +
       '<div class="kpi-row"><span>2連単的中率</span><b>' + bt.nirentan_hit_rate + "%</b></div>" +

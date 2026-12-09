@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><link rel="alternate" hreflang="ja" href="https://keirinyoso.adult-bank.jp/data-quality"><link rel="alternate" hreflang="x-default" href="https://keirinyoso.adult-bank.jp/data-quality"><base href="/zh-cn/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>データ品質 — 公開前の検査と既知の制約 | KEIRIN AI 予想</title>
+  <meta name="description" content="KEIRIN AI 予想が公開前に行っているデータ検査と、既知の制約を説明します。">
+  <meta name="robots" content="noindex,follow">
+  <link rel="canonical" href="https://keirinyoso.adult-bank.jp/zh-cn/data-quality">
+  <meta name="theme-color" content="#0d1421">
+  <!-- Favicon -->
+  <link rel="icon" href="/images/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/images/favicon.ico">
+  <!-- OGP -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KEIRIN AI 予想">
+  <meta property="og:title" content="データ品質 — 公開前の検査と既知の制約 | KEIRIN AI 予想">
+  <meta property="og:description" content="KEIRIN AI 予想が公開前に行っているデータ検査と、既知の制約を説明します。">
+  <meta property="og:url" content="https://keirinyoso.adult-bank.jp/zh-cn/data-quality">
+  <meta property="og:image" content="https://keirinyoso.adult-bank.jp/images/ogp.png">
+  <meta property="og:image:width" content="1731">
+  <meta property="og:image:height" content="909">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="データ品質 — 公開前の検査と既知の制約 | KEIRIN AI 予想">
+  <meta name="twitter:description" content="KEIRIN AI 予想が公開前に行っているデータ検査と、既知の制約を説明します。">
+  <meta name="twitter:image" content="https://keirinyoso.adult-bank.jp/images/ogp.png">
+  <link rel="preconnect" href="https://www.googletagmanager.com">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZE52VYWEKQ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-ZE52VYWEKQ');
+  </script>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/casual.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&amp;display=swap">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","url":"https://keirinyoso.adult-bank.jp/zh-cn/data-quality.html","name":"データ品質","inLanguage":"zh-CN"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://keirinyoso.adult-bank.jp/zh-cn/"},{"@type":"ListItem","position":2,"name":"データ品質","item":"https://keirinyoso.adult-bank.jp/zh-cn/data-quality.html"}]}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="logo"><a href="/zh-cn/" class="logo-link">🚴 KEIRIN <span>AI</span> 予想</a></h1>
+      <p class="tagline">データ品質</p>
+    </div>
+  </header>
+
+  <nav class="container racer-toolbar" aria-label="パンくず">
+    <a href="/zh-cn/" class="back-link">← 本日の予想</a>
+  </nav>
+  <main class="container">
+    <article class="racer-profile">
+      <div class="racer-head"><h2>データ品質</h2><p class="dim">公開前の検査と既知の制約</p></div>
+    </article>
+    <section class="panel">
+      <h2>公開前に行っている検査</h2>
+      <table class="entries"><thead><tr><th>検査</th><th>内容</th><th>方法</th></tr></thead><tbody><tr><td>同日の重複出走</td><td>同じ選手が同じ日に複数の会場・レースへ出走しないこと</td><td>自動テストで検査</td></tr><tr><td>AI解説とライン役割の整合</td><td>解説文の役割の記述が軸選手のデータと一致すること</td><td>自動テストで検査</td></tr><tr><td>合成データの明示</td><td>出走表を持つページに注記があること</td><td>自動テストで検査</td></tr><tr><td>検索エンジン向けの扱い</td><td>合成データを含むページが noindex で、sitemap に載らないこと</td><td>自動テストで検査</td></tr><tr><td>sitemap の上限</td><td>1ファイルあたり10,000URL以内に分割されていること</td><td>自動テストで検査</td></tr></tbody></table>
+    </section>
+    <section class="panel">
+      <h2>既知の制約</h2>
+      <ul>
+        <li>出走表・着順・払戻は合成データで、実際の開催との照合は行っていません。</li>
+        <li>競輪場のバンク周長・直線距離は概算値で、公式値との突き合わせは未実施です。</li>
+        <li>選手マスタは公開情報の取り込みですが、取得時点からの更新遅れがありえます。</li>
+        <li>検証値は毎回の再生成で変動します（学習・評価用データを毎日作り直すため）。</li>
+        <li>実データの再配布条件は確認中のため、CSV/JSONでの提供は行っていません。</li>
+      </ul>
+    </section>
+    <section class="panel">
+      <h2>誤りを見つけたら</h2>
+      <p>修正した内容は<a href="/zh-cn/corrections.html">訂正履歴</a>に記録します。</p>
+    </section>
+    <section class="panel"><h2>関連ページ</h2><ul><li><a href="/zh-cn/methodology.html">調査・集計方法</a></li><li><a href="/zh-cn/corrections.html">訂正履歴</a></li><li><a href="/zh-cn/tools.html">無料ツール</a></li><li><a href="/zh-cn/model.html">AI模型说明</a></li><li><a href="/zh-cn/changelog.html">モデル・検証値の更新履歴</a></li><li><a href="/zh-cn/faq.html">常见问题</a></li></ul></section>
+  </main>
+
+  <section class="official-resource-links" aria-label="官方信息源"><strong>官方信息源</strong><span>赛事日程与官方信息</span><a href="https://keirin.jp/pc/top" target="_blank" rel="noopener noreferrer">KEIRIN.JP官方网站</a><a href="https://www.keirin-autorace.or.jp/" target="_blank" rel="noopener noreferrer">JKA公益财团法人</a></section><footer class="site-footer">
+    <div class="container">
+      <p>本サイトの予想は機械学習モデルによる参考情報であり、的中を保証するものではありません。車券の購入は20歳以上・自己責任で。</p>
+      <p><a href="/zh-cn/" class="back-link">今日预测</a>
+         <a href="/zh-cn/methodology.html" class="back-link">調査・集計方法</a>
+         <a href="/zh-cn/tools.html" class="back-link">無料ツール</a>
+         <a href="/zh-cn/corrections.html" class="back-link">訂正履歴</a></p>
+    </div>
+  </footer>
+  <script src="/js/common.js"></script>
+<!-- sister-links-rollout -->
+<nav aria-label="姉妹サイト" style="max-width:1100px;margin:1.5rem auto;padding:12px 16px;border-top:1px solid rgba(128,128,128,.35);font-size:.9em;" class="site-related-links">
+  <strong>相关网站</strong>
+  <ul style="display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin:.5rem 0 0;padding-left:1.2rem;">
+    <li><a href="https://casino.adult-bank.jp/">賭博黙示録トネガワ</a></li>
+    <li><a href="https://keibadb.adult-bank.jp/">赛马数据库</a></li>
+    <li><a href="https://keibayoso.adult-bank.jp/">赛马预测数据</a></li>
+    <li><a href="https://keirindb.adult-bank.jp/">竞轮数据库</a></li>
+    <li><a href="https://kyoteidb.adult-bank.jp/">赛艇数据库</a></li>
+  </ul>
+</nav>
+<script src="/site-l10n.js" defer></script><script src="/keirinyoso-i18n.js" defer></script></body>
+</html>

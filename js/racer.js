@@ -179,7 +179,7 @@
       return '<a class="bet-chip main" href="index.html">' +
         esc(t.venue_name) + " " + t.race_no + "R " +
         '<span class="lane-badge lane-' + t.car_no + '">' + t.car_no + "</span> " +
-        esc(t.mark) + "<small>AI勝率 " + t.win_prob + "%</small></a>";
+        esc(t.mark) + "<small>AI相対スコア " + t.win_prob + "%</small></a>";
     }).join("");
     return '<section class="panel today-panel"><h3>本日の出走予定</h3>' +
       '<div class="bets">' + chips + "</div></section>";
