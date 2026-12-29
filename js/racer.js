@@ -177,11 +177,11 @@
     if (!r.today_races.length) { return ""; }
     var chips = r.today_races.map(function (t) {
       return '<a class="bet-chip main" href="index.html">' +
-        esc(t.venue_name) + " " + t.race_no + "R " +
+        (t.date ? esc(t.date) + " " : "") + esc(t.venue_name) + " " + t.race_no + "R " +
         '<span class="lane-badge lane-' + t.car_no + '">' + t.car_no + "</span> " +
         esc(t.mark) + "<small>AI相対スコア " + t.win_prob + "%</small></a>";
     }).join("");
-    return '<section class="panel today-panel"><h3>本日の出走予定</h3>' +
+    return '<section class="panel today-panel"><h3>今週の出走予定（シミュレーション）</h3>' +
       '<div class="bets">' + chips + "</div></section>";
   }
 
@@ -194,9 +194,9 @@
     document.title = r.racer_name + " の分析 — KEIRIN AI 予想";
     main.innerHTML =
       '<section class="racer-profile">' +
-      '<div class="racer-head"><h2>' + esc(r.racer_name) +
+      '<div class="racer-head"><h1>' + esc(r.racer_name) +
       ' <span class="klass-' + esc(r.klass) + '">' + esc(r.klass) + "</span>" +
-      ' <span class="style-chip">脚質: ' + esc(r.style) + "</span></h2>" +
+      ' <span class="style-chip">脚質: ' + esc(r.style) + "</span></h1>" +
       '<p class="dim">登録番号 ' + r.racer_id + " ／ 競走得点 " +
       r.kyoso_tokuten.toFixed(2) + " ／ 直近勝率 " + r.recent_win_rate.toFixed(1) +
       "% ／ バック回数(B) " + r.back_count + "</p></div></section>" +

@@ -42,28 +42,29 @@
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <h1 class="logo"><a href="/" class="logo-link">🚴 KEIRIN <span>AI</span> 予想</a></h1>
+      <p class="logo"><a href="/" class="logo-link">🚴 KEIRIN <span>AI</span> 予想</a></p>
       <p class="tagline">無料ツール</p>
     </div>
   </header>
 
   <nav class="container racer-toolbar" aria-label="パンくず">
-    <a href="/" class="back-link">← 本日の予想</a>
+    <a href="/" class="back-link">← 予想トップ</a>
   </nav>
   <main class="container">
     <article class="racer-profile">
-      <div class="racer-head"><h2>無料ツール</h2><p class="dim">自転車工学とランキング評価の計算ツール</p></div>
+      <div class="racer-head"><h1>無料ツール</h1><p class="dim">自転車工学とランキング評価の計算ツール</p></div>
     </article>
     <p class="dim">すべてブラウザ上で計算します。入力した値は送信・保存されません。
       結果は理論値で、競走結果の予測ではありません。</p>
+    <p>車番を指定した図の保存やクイズは<a href="/learn/line/">ライン図の作成・クイズ</a>で使えます。</p>
     <section class="panel"><h2>自転車ギア比・ケイデンス計算機</h2><p class="dim">ギア比・1回転で進む距離・理論速度の計算です。理論値であり、実際の速度は路面・走行抵抗・体力で変わります。</p><form data-tool="gear" class="tool-form"><label>フロントギア歯数 <input type="number" name="front" value="48" step="any" min="0"></label> <label>リアギア歯数 <input type="number" name="rear" value="16" step="any" min="0"></label> <label>ケイデンス(rpm) <input type="number" name="cadence" value="90" step="any" min="0"></label> <label>タイヤ外周長(mm) <input type="number" name="tire" value="2100" step="any" min="0"></label> <p class="tool-result" aria-live="polite"></p></form></section><section class="panel"><h2>バンク周回距離計算機</h2><p class="dim">距離と周長から周回数を求めます。</p><form data-tool="bank" class="tool-form"><label>距離(m) <input type="number" name="distance" value="2000" step="any" min="0"></label> <label>バンク周長(m) <input type="number" name="bank" value="400" step="any" min="0"></label> <p class="tool-result" aria-live="polite"></p></form></section><section class="panel"><h2>平均速度計算機</h2><p class="dim">距離と所要時間から平均速度を求めます。</p><form data-tool="speed" class="tool-form"><label>距離(m) <input type="number" name="distance" value="1000" step="any" min="0"></label> <label>時間(秒) <input type="number" name="seconds" value="60" step="any" min="0"></label> <p class="tool-result" aria-live="polite"></p></form></section><section class="panel"><h2>NDCG 計算機</h2><p class="dim">ランキング学習の評価指標です。予測順に並べた実際の関連度（例: 1着=5, 2着=4…）をカンマ区切りで入力します。ゲインは 2^関連度−1 です。</p><form data-tool="ndcg" class="tool-form"><label>関連度 <input type="text" name="rels" value="3,2,3,0,1,2"></label> <label>k <input type="number" name="k" value="3" step="1" min="0"></label> <p class="tool-result" aria-live="polite"></p></form></section><section class="panel"><h2>ライン構成の図解（架空選手）</h2><p class="dim">各ラインの人数をカンマ区切りで入力すると、車番と役割を示します。実在の選手・実際のレースとは無関係な、競輪のしくみを学ぶための図解です。</p><form data-tool="lines" class="tool-form"><label>ラインの人数 <input type="text" name="sizes" value="3,2,2"></label><p class="tool-result" aria-live="polite"></p></form></section>
-    <section class="panel"><h2>関連ページ</h2><ul><li><a href="/methodology.html">調査・集計方法</a></li><li><a href="/data-quality.html">データ品質</a></li><li><a href="/corrections.html">訂正履歴</a></li><li><a href="/model.html">AIモデル解説</a></li><li><a href="/changelog.html">モデル・検証値の更新履歴</a></li><li><a href="/faq.html">よくある質問</a></li></ul></section>
+    <section class="panel"><h2>関連ページ</h2><ul><li><a href="/methodology.html">調査・集計方法</a></li><li><a href="/data-quality.html">データ品質</a></li><li><a href="/corrections.html">訂正履歴</a></li><li><a href="/learn/line/">ライン図の作成・クイズ</a></li><li><a href="/model.html">AIモデル解説</a></li><li><a href="/changelog.html">モデル・検証値の更新履歴</a></li><li><a href="/faq.html">よくある質問</a></li></ul></section>
   </main>
 
   <section class="official-resource-links" aria-label="公式情報源"><strong>公式情報源</strong><span>開催情報・競技情報</span><a href="https://keirin.jp/pc/top" target="_blank" rel="noopener noreferrer">KEIRIN.JP 公式サイト</a><a href="https://www.keirin-autorace.or.jp/" target="_blank" rel="noopener noreferrer">JKA 公益財団法人JKA</a></section><footer class="site-footer">
     <div class="container">
       <p>本サイトの予想は機械学習モデルによる参考情報であり、的中を保証するものではありません。車券の購入は20歳以上・自己責任で。</p>
-      <p><a href="/" class="back-link">本日の予想</a>
+      <p><a href="/" class="back-link">予想トップ</a>
          <a href="/methodology.html" class="back-link">調査・集計方法</a>
          <a href="/tools.html" class="back-link">無料ツール</a>
          <a href="/corrections.html" class="back-link">訂正履歴</a></p>

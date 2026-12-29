@@ -42,30 +42,30 @@
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <h1 class="logo"><a href="/ko/" class="logo-link">🚴 KEIRIN <span>AI</span> 予想</a></h1>
+      <p class="logo"><a href="/ko/" class="logo-link">🚴 KEIRIN <span>AI</span> 予想</a></p>
       <p class="tagline">訂正履歴</p>
     </div>
   </header>
 
   <nav class="container racer-toolbar" aria-label="パンくず">
-    <a href="/ko/" class="back-link">← 本日の予想</a>
+    <a href="/ko/" class="back-link">← 予想トップ</a>
   </nav>
   <main class="container">
     <article class="racer-profile">
-      <div class="racer-head"><h2>訂正履歴</h2><p class="dim">公開済みの内容を修正した記録（新しい順）</p></div>
+      <div class="racer-head"><h1>訂正履歴</h1><p class="dim">公開済みの内容を修正した記録（新しい順）</p></div>
     </article>
-<section class="panel"><h3>同一選手が同日に複数の競輪場へ出走する出走表を修正</h3><p class="dim">2026-12-09</p><p>シミュレーションで生成する出走表で、同じ選手が同じ日に別の会場へ重複して出走していました（検証用データで該当選手の約3割）。1日ごとに選手を会場へ排他的に割り当てるよう修正し、重複が0件になることをテストで確認しています。</p></section><section class="panel"><h3>出走表・ライン・AI解説が架空であることの注記を追加</h3><p class="dim">2026-12-09</p><p>出走選手・車番・ライン構成・AI解説はシミュレーション生成であり、実際の開催の出走表ではありません。トップページ、レースページ、選手ページの本文上部に注記を追加しました。</p></section><section class="panel"><h3>「AI勝率」を「AI相対スコア」に改称</h3><p class="dim">2026-12-09</p><p>表示値はモデルのスコアを softmax で正規化した相対指標で、実際に1着になる確率ではありません。名称を改め、的中率・回収率の表示も「シミュレーション検証」と明記しました。</p></section><section class="panel"><h3>合成データを含むページを検索インデックス対象外に変更</h3><p class="dim">2026-12-09</p><p>レースページと選手ページを noindex とし、架空のレースを実在の大会として示す構造化データ(SportsEvent)を削除しました。sitemap は分割し、対象外のページは掲載していません。</p></section><section class="panel"><h3>AI解説の文面と選手のライン内役割の矛盾を修正</h3><p class="dim">2026-12-09</p><p>単騎の選手についても「ラインを牽引する」と書いていた定型文を、軸選手の役割（先頭・番手・三番手・単騎）に沿った文面へ変更し、矛盾を検出する検査を追加しました。</p></section>
+<section class="panel"><h3>4人ラインの4人目の表示を修正</h3><p class="dim">2026-12-29</p><p>4人ラインの4人目を「三番手」と表示していたため、「4番手」に修正しました。過去の開催日のページは修正していません。</p></section><section class="panel"><h3>同じ日の重複出走に関する説明を修正</h3><p class="dim">2026-12-29</p><p>データ品質ページの「複数の会場・レースへ出走しない」という説明は誤りでした。重複を防いでいるのは会場の間だけで、同じ会場の複数レースには同じ選手が出走することがあります。</p></section><section class="panel"><h3>KEIRIN.JP から開催情報を取得できない間の扱いを変更</h3><p class="dim">2026-12-29</p><p>開催情報を取得できない間は、最後に取得した選手データを使い、競輪場の会場・グレードもシミュレーションで生成します。該当するページの注記に明記します。</p></section><section class="panel"><h3>同一選手が同日に複数の競輪場へ出走する出走表を修正</h3><p class="dim">2026-12-09</p><p>シミュレーションで生成する出走表で、同じ選手が同じ日に別の会場へ重複して出走していました（検証用データで該当選手の約3割）。1日ごとに選手を会場へ排他的に割り当てるよう修正し、重複が0件になることをテストで確認しています。</p></section><section class="panel"><h3>出走表・ライン・AI解説が架空であることの注記を追加</h3><p class="dim">2026-12-09</p><p>出走選手・車番・ライン構成・AI解説はシミュレーション生成であり、実際の開催の出走表ではありません。トップページ、レースページ、選手ページの本文上部に注記を追加しました。</p></section><section class="panel"><h3>「AI勝率」を「AI相対スコア」に改称</h3><p class="dim">2026-12-09</p><p>表示値はモデルのスコアを softmax で正規化した相対指標で、実際に1着になる確率ではありません。名称を改め、的中率・回収率の表示も「シミュレーション検証」と明記しました。</p></section><section class="panel"><h3>合成データを含むページを検索インデックス対象外に変更</h3><p class="dim">2026-12-09</p><p>レースページと選手ページを noindex とし、架空のレースを実在の大会として示す構造化データ(SportsEvent)を削除しました。sitemap は分割し、対象外のページは掲載していません。</p></section><section class="panel"><h3>AI解説の文面と選手のライン内役割の矛盾を修正</h3><p class="dim">2026-12-09</p><p>単騎の選手についても「ラインを牽引する」と書いていた定型文を、軸選手の役割（先頭・番手・三番手・単騎）に沿った文面へ変更し、矛盾を検出する検査を追加しました。</p></section>
     <section class="panel">
       <h2>訂正のご連絡について</h2>
       <p>誤りのご指摘の受付窓口は準備中です。窓口を設けた時点でこのページに掲載します。</p>
     </section>
-    <section class="panel"><h2>関連ページ</h2><ul><li><a href="/ko/methodology.html">調査・集計方法</a></li><li><a href="/ko/data-quality.html">データ品質</a></li><li><a href="/ko/tools.html">無料ツール</a></li><li><a href="/ko/model.html">AI 모델 안내</a></li><li><a href="/ko/changelog.html">モデル・検証値の更新履歴</a></li><li><a href="/ko/faq.html">자주 묻는 질문</a></li></ul></section>
+    <section class="panel"><h2>関連ページ</h2><ul><li><a href="/ko/methodology.html">調査・集計方法</a></li><li><a href="/ko/data-quality.html">データ品質</a></li><li><a href="/ko/tools.html">無料ツール</a></li><li><a href="/learn/line/">ライン図の作成・クイズ</a></li><li><a href="/ko/model.html">AI 모델 안내</a></li><li><a href="/ko/changelog.html">モデル・検証値の更新履歴</a></li><li><a href="/ko/faq.html">자주 묻는 질문</a></li></ul></section>
   </main>
 
   <section class="official-resource-links" aria-label="공식 정보"><strong>공식 정보</strong><span>경주 일정 및 공식 정보</span><a href="https://keirin.jp/pc/top" target="_blank" rel="noopener noreferrer">KEIRIN.JP 공식 사이트</a><a href="https://www.keirin-autorace.or.jp/" target="_blank" rel="noopener noreferrer">JKA 공익재단법인</a></section><footer class="site-footer">
     <div class="container">
       <p>本サイトの予想は機械学習モデルによる参考情報であり、的中を保証するものではありません。車券の購入は20歳以上・自己責任で。</p>
-      <p><a href="/ko/" class="back-link">오늘의 예측</a>
+      <p><a href="/ko/" class="back-link">予想トップ</a>
          <a href="/ko/methodology.html" class="back-link">調査・集計方法</a>
          <a href="/ko/tools.html" class="back-link">無料ツール</a>
          <a href="/ko/corrections.html" class="back-link">訂正履歴</a></p>

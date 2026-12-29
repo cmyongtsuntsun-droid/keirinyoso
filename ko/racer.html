@@ -44,20 +44,23 @@
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <h1 class="logo"><a href="/ko/" class="logo-link">🚴 KEIRIN <span>AI</span> 予想</a></h1>
+      <p class="logo"><a href="/ko/" class="logo-link">🚴 KEIRIN <span>AI</span> 予想</a></p>
       <p class="tagline">選手個別分析</p>
     </div>
   </header>
 
   <nav class="container racer-toolbar">
-    <a href="/ko/" class="back-link">← 本日の予想に戻る</a>
+    <a href="/ko/" class="back-link">← 予想トップに戻る</a>
     <div class="racer-search">
       <input type="text" id="racer-search-input" list="racer-list" placeholder="선수 이름 또는 등록번호로 검색">
       <datalist id="racer-list"></datalist>
     </div>
   </nav>
 
+  <div class="container"><!--PRERENDER:NOTICE--><aside class="synthetic-notice" role="note"><strong>シミュレーション表示</strong> このページの出走選手・車番・ライン構成・AI解説はシミュレーションで生成した架空の出走表であり、実際の開催の出走表・結果ではありません。KEIRIN.JPから開催情報を取得できないため、競輪場の会場・グレードもシミュレーションです。選手の級班・競走得点などの基本情報は2026年12月23日時点の公開情報です。</aside><!--/PRERENDER:NOTICE--></div>
+
   <main class="container" id="racer-main">
+    <div class="racer-head"><h1>競輪選手の検索・個別分析</h1></div>
     <p class="loading">選手データを読み込んでいます…</p>
   </main>
 

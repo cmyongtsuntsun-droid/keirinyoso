@@ -43,6 +43,7 @@ body {
 .logo { font-size: 1.7rem; letter-spacing: 1px; }
 .logo span { color: var(--accent2); }
 .tagline { color: var(--text-dim); font-size: 0.85rem; }
+.page-title { font-size: 1.4rem; line-height: 1.5; margin: 16px 0 8px; }
 
 /* 日付タブ (本日起点の1週間) */
 .date-nav { display: flex; gap: 6px; margin: 18px auto 0; flex-wrap: wrap; }
@@ -282,8 +283,8 @@ tr.pred-2 { background: rgba(66,165,245,.10); }
 .racer-search input:focus { outline: none; border-color: var(--accent); }
 
 .racer-profile { margin: 14px 0 6px; }
-.racer-head h2 { font-size: 1.5rem; }
-.racer-head h2 span { font-size: 1rem; margin-left: 8px; }
+.racer-head h1 { font-size: 1.5rem; }
+.racer-head h1 span { font-size: 1rem; margin-left: 8px; }
 .dim { color: var(--text-dim); font-size: 0.82rem; }
 .f-warn { color: var(--win); font-weight: 700; }
 .style-chip {

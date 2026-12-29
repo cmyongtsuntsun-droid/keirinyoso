@@ -42,13 +42,13 @@
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <h1 class="logo"><a href="/en/" class="logo-link">🚴 KEIRIN <span>AI</span> 予想</a></h1>
+      <p class="logo"><a href="/en/" class="logo-link">🚴 KEIRIN <span>AI</span> 予想</a></p>
       <p class="tagline">AI model guide</p>
     </div>
   </header>
 
   <nav class="container racer-toolbar" aria-label="パンくず">
-    <a href="/en/" class="back-link">← 本日の予想</a>
+    <a href="/en/" class="back-link">← 予想トップ</a>
     <a href="/en/racer.html" class="back-link">Rider search</a>
     <a href="/en/glossary.html" class="back-link">Keirin glossary</a>
     <a href="/en/faq.html" class="back-link">FAQ</a>
@@ -58,7 +58,7 @@
   <main class="container">
     <article class="racer-profile">
       <div class="racer-head">
-        <h2>AIモデル解説 — LambdaRank とライン特徴量</h2>
+        <h1>AIモデル解説 — LambdaRank とライン特徴量</h1>
         <p class="dim">LightGBM LambdaRank (NDCG@1-3最適化) ／
           全25特徴量 ／ 全国43競輪場対応</p>
       </div>
@@ -93,7 +93,8 @@
         個々の能力値だけを並べたモデルでは「強い先行選手の番手にいる追込型」を
         正しく評価できません。そこで隊列の情報を次の6項目に分解して与えています。</p>
       <table class="entries"><thead><tr><th>特徴量</th><th>意味</th><th>設計意図</th></tr></thead><tbody><tr><td><code>is_line_head</code></td><td>Line leader</td><td>ライン先頭かどうか。風圧を受け続ける不利と、主導権を握れば押し切れる有利の両面を学習させる。</td></tr><tr><td><code>is_second</code></td><td>Second wheel</td><td>番手かどうか。先頭の風よけを受けられるため、同じ実力なら連対率が上がることをモデルが捉える。</td></tr><tr><td><code>is_third</code></td><td>Third wheel</td><td>三番手かどうか。3着圏内に押し上げられやすい位置。</td></tr><tr><td><code>is_solo</code></td><td>Solo</td><td>単騎かどうか。風よけを得られない不利を表す。</td></tr><tr><td><code>line_size</code></td><td>Riders in line</td><td>所属ラインの人数。人数が多いほど隊列を維持しやすい。</td></tr><tr><td><code>line_head_b</code></td><td>Leader's back counts</td><td>自ライン先頭選手のバック回数(B)。「強い先行選手のラインにいるか」を数値化した、競輪特有のライン強度指標。</td></tr></tbody></table>
-      <p>役割フラグは排他的（どの選手も必ず1つだけ1になる）で、
+      <p>役割フラグは排他的で、先頭・番手・三番手・単騎の選手はいずれか1つだけが1になり、
+        4番手は4つのフラグがすべて0です。
         ライン人数と実際の所属者数が一致することをテストで検証しています。
         用語の意味は<a href="/en/glossary.html">Keirin glossary</a>を参照してください。</p>
     </section>
@@ -102,15 +103,15 @@
       <h2>特徴量重要度（Gain 寄与率）</h2>
       <p>学習済みモデルにおける各特徴量の Gain を正規化したものです。
         上位12件を掲載しています。</p>
-      <table class="entries"><thead><tr><th>順位</th><th>特徴量</th><th>カラム名</th><th>Gain 寄与率</th></tr></thead><tbody><tr><td>1</td><td>Rider points</td><td><code>kyoso_tokuten</code></td><td>76.43%</td></tr><tr><td>2</td><td>級班</td><td><code>class_code</code></td><td>19.1%</td></tr><tr><td>3</td><td>Velodrome</td><td><code>venue_id</code></td><td>1.57%</td></tr><tr><td>4</td><td>Straight length</td><td><code>straight_length</code></td><td>0.47%</td></tr><tr><td>5</td><td>Leader's back counts</td><td><code>line_head_b</code></td><td>0.41%</td></tr><tr><td>6</td><td>Wind speed</td><td><code>wind_speed</code></td><td>0.38%</td></tr><tr><td>7</td><td>Line leader</td><td><code>is_line_head</code></td><td>0.23%</td></tr><tr><td>8</td><td>直近勝率</td><td><code>recent_win_rate</code></td><td>0.22%</td></tr><tr><td>9</td><td>Riders in line</td><td><code>line_size</code></td><td>0.22%</td></tr><tr><td>10</td><td>Rider number</td><td><code>car_no</code></td><td>0.12%</td></tr><tr><td>11</td><td>Marking counts</td><td><code>mark_count</code></td><td>0.12%</td></tr><tr><td>12</td><td>直近3連対率</td><td><code>recent_3rate</code></td><td>0.11%</td></tr></tbody></table>
+      <table class="entries"><thead><tr><th>順位</th><th>特徴量</th><th>カラム名</th><th>Gain 寄与率</th></tr></thead><tbody><tr><td>1</td><td>Rider points</td><td><code>kyoso_tokuten</code></td><td>69.12%</td></tr><tr><td>2</td><td>級班</td><td><code>class_code</code></td><td>19.26%</td></tr><tr><td>3</td><td>Velodrome</td><td><code>venue_id</code></td><td>2.69%</td></tr><tr><td>4</td><td>Leader's back counts</td><td><code>line_head_b</code></td><td>1.38%</td></tr><tr><td>5</td><td>Wind speed</td><td><code>wind_speed</code></td><td>1.11%</td></tr><tr><td>6</td><td>直近3連対率</td><td><code>recent_3rate</code></td><td>1.1%</td></tr><tr><td>7</td><td>直近2連対率</td><td><code>recent_2rate</code></td><td>0.75%</td></tr><tr><td>8</td><td>Straight length</td><td><code>straight_length</code></td><td>0.75%</td></tr><tr><td>9</td><td>Rider number</td><td><code>car_no</code></td><td>0.67%</td></tr><tr><td>10</td><td>直近勝率</td><td><code>recent_win_rate</code></td><td>0.6%</td></tr><tr><td>11</td><td>Race number</td><td><code>race_no</code></td><td>0.46%</td></tr><tr><td>12</td><td>Line leader</td><td><code>is_line_head</code></td><td>0.24%</td></tr></tbody></table>
     </section>
 
     <section class="panel" id="backtest">
       <h2>バックテストの条件</h2>
       <p>「3連単の本命1点買い（予測1位→2位→3位）を全レースで機械的に購入する」
         という単純な戦略で検証した結果です。1レースあたり100円投資として計算しています。</p>
-      <h3>バックテスト (シミュレーション検証)</h3><div class="kpi-row"><span>Races tested</span><b>864R</b></div><div class="kpi-row"><span>Win hit rate</span><b>55.0%</b></div><div class="kpi-row"><span>2連単的中率</span><b>28.1%</b></div><div class="kpi-row"><span>3連単的中率</span><b>10.8%</b></div><div class="kpi-row"><span>3連単回収率</span><b>64.0%</b></div><div class="kpi-row"><span>Stake / return</span><b>86,400円 / 55,320円</b></div><p class="dim">バックテストはシミュレーション生成レースによる検証値であり、実際の払戻実績ではありません。</p>
-      <p class="dim">モデルバージョン: <strong>m-1fde4203</strong> ／ 生成日時: 2026-12-23 12:31 ／ 学習期間: 2026-08-25 〜 2026-11-28 ／ 評価期間: 2026-11-29 〜 2026-12-22 ／ データ種別: シミュレーション生成。過去の値は <a href="/en/changelog.html">更新履歴</a> に保存しています。</p>
+      <h3>バックテスト (シミュレーション検証)</h3><div class="kpi-row"><span>Races tested</span><b>864R</b></div><div class="kpi-row"><span>Win hit rate</span><b>55.7%</b></div><div class="kpi-row"><span>2連単的中率</span><b>27.5%</b></div><div class="kpi-row"><span>3連単的中率</span><b>10.9%</b></div><div class="kpi-row"><span>3連単回収率</span><b>69.5%</b></div><div class="kpi-row"><span>Stake / return</span><b>86,400円 / 60,070円</b></div><p class="dim">バックテストはシミュレーション生成レースによる検証値であり、実際の払戻実績ではありません。</p>
+      <p class="dim">モデルバージョン: <strong>m-447248ba</strong> ／ 生成日時: 2026-12-29 22:02 ／ 学習期間: 2026-08-31 〜 2026-12-04 ／ 評価期間: 2026-12-05 〜 2026-12-28 ／ データ種別: シミュレーション生成。過去の値は <a href="/en/changelog.html">更新履歴</a> に保存しています。</p>
       <p><strong>この数値の限界を明記します。</strong>
         検証に用いたレース結果はシミュレーションで生成したものであり、
         実際の開催・実際の払戻に基づく成績ではありません。
@@ -132,7 +133,7 @@
   <section class="official-resource-links" aria-label="Official resources"><strong>Official resources</strong><span>Race schedules and official information</span><a href="https://keirin.jp/pc/top" target="_blank" rel="noopener noreferrer">KEIRIN.JP official site</a><a href="https://www.keirin-autorace.or.jp/" target="_blank" rel="noopener noreferrer">JKA Foundation</a></section><footer class="site-footer">
     <div class="container">
       <p>本サイトの予想は機械学習モデルによる参考情報であり、的中を保証するものではありません。車券の購入は20歳以上・自己責任で。</p>
-      <p><a href="/en/" class="back-link">Today's predictions</a>
+      <p><a href="/en/" class="back-link">予想トップ</a>
          <a href="/en/racer.html" class="back-link">Rider directory and search</a>
          <a href="/en/glossary.html" class="back-link">Keirin glossary</a>
          <a href="/en/faq.html" class="back-link">FAQ</a>

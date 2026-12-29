@@ -69,7 +69,7 @@
     sizes.forEach(function (size) {
       var line = [];
       for (var p = 0; p < size; p++) {
-        var role = size === 1 ? "単騎" : ["先頭", "番手", "三番手"][Math.min(p, 2)];
+        var role = size === 1 ? "単騎" : ["先頭", "番手", "三番手", "4番手"][Math.min(p, 3)];
         line.push({ car: car++, role: role });
       }
       if (size === 1) { solo++; }

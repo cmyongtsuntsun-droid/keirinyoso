@@ -70,7 +70,9 @@
     list.sort(function (a, b) { return b.ax.win_prob - a.ax.win_prob; });
     list = list.slice(0, 5);
     if (!list.length) { el.innerHTML = ""; return; }
-    el.innerHTML = '<h2 class="section-title">🔥 本日のAI注目レース TOP' + list.length +
+    el.innerHTML = '<h2 class="section-title">🔥 ' +
+      window.keirinFeaturedPrefix(currentDay().date, fmtDate(currentDay().date)) +
+      'AI注目レース TOP' + list.length +
       "</h2><div class=\"featured-grid\">" + list.map(function (f, i) {
         return '<button class="featured-card" data-vi="' + f.vi + '" data-ri="' + f.ri +
           '"><span class="featured-rank">' + (i + 1) + "</span>" +
@@ -101,6 +103,7 @@
     "先頭": "ライン先頭として主導権を握る展開が想定され、",
     "番手": "ライン番手で前を追走し差しの勝機をうかがう位置で、",
     "三番手": "ライン三番手の位置で、",
+    "4番手": "ライン4番手の位置で、",
     "単騎": "単騎で戦術的な支援を受けられない一戦で、"
   };
 
@@ -180,7 +183,7 @@
     var nav = document.getElementById("date-nav");
     if (!nav || DAYS.length <= 1) { if (nav) { nav.style.display = "none"; } return; }
     nav.innerHTML = DAYS.map(function (d, i) {
-      var label = i === 0 ? "本日 " + fmtDate(d.date) : fmtDate(d.date);
+      var label = window.keirinDayLabel(d.date, fmtDate(d.date));
       return '<button class="date-tab' + (i === activeDay ? " active" : "") +
         '" data-idx="' + i + '">' + esc(label) + "</button>";
     }).join("");

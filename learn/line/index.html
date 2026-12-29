@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>競輪のライン図を作る｜7車・9車の並び方と番手クイズ</title>
+<meta name="description" content="架空の車番を入力し、先頭・番手・三番手・単騎を確認。図をPNGやSVGで保存でき、並びがAIの入力項目になる過程も体験できます。">
+<link rel="canonical" href="https://keirinyoso.adult-bank.jp/learn/line/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website"><meta property="og:title" content="競輪のライン図を作る｜7車・9車の並び方と番手クイズ">
+<meta property="og:url" content="https://keirinyoso.adult-bank.jp/learn/line/">
+<meta property="og:image" content="https://keirinyoso.adult-bank.jp/images/ogp.png"><meta name="twitter:card" content="summary_large_image">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZE52VYWEKQ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-ZE52VYWEKQ');
+  </script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f7;color:#112d42;font:16px/1.74 system-ui,"Yu Gothic",sans-serif;font-variant-numeric:tabular-nums}
+header{background:#112d42;color:white;border-bottom:5px solid #27ba9c}nav,main{max-width:1010px;margin:auto;padding:0 24px}
+nav,.row,.items{display:flex;flex-wrap:wrap;gap:10px;align-items:center}nav,.row{justify-content:space-between}
+nav{padding-block:16px;font-size:14px}nav a{color:white;text-decoration:none;font-weight:bold}
+a{color:#00675b;text-underline-offset:4px}h1,h2,h3{line-height:1.5;margin:7px 0 13px}h1{font-size:clamp(27px,5vw,43px);letter-spacing:.02em}
+h2{font-size:23px}h3{font-size:19px}p{margin:9px 0}.lead{margin:32px 0 20px}section,.panel{padding:clamp(15px,3.3vw,30px);border:1px solid #d4dfe3;border-radius:16px;background:white;margin-bottom:21px}
+.k{font-size:13px;color:#006658;letter-spacing:.11em;font-weight:750}.tiny,footer{font-size:14px;color:#465e6d}
+button,input{font:inherit;background:white;border:1px solid #a3b8c0;border-radius:9px;padding:9px 15px;color:#133649;min-height:43px}
+button{font-size:15px;font-weight:bold;cursor:pointer}button:hover{background:#e4f3ee}button.brand{background:#006658;color:white;border-color:#006658}
+input[type=text]{font-size:18px;flex:1 0 190px;width:60%;min-width:0}
+input[type=checkbox]{min-height:0;accent-color:#006658;vertical-align:middle;width:18px;height:18px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #e78134;outline-offset:3px}
+.items{margin:12px 0}.examples button{font-size:14px;padding:6px 11px}
+label{font-weight:bold}#display svg,noscript svg{width:100%;height:auto;display:block}#display{overflow:hidden;border-radius:10px}
+#address{font-size:14px;user-select:all;color:#046454;overflow-wrap:anywhere;background:#f0f7f5;padding:10px 13px;border-radius:8px}
+#notice,#local{color:#924215;font-weight:650}#response{color:#005949;min-height:1.75em}#question{margin:22px 0 0;background:#edf5f5;border-radius:10px;padding:15px 18px}
+details{margin:12px 0}summary{cursor:pointer;font-weight:bold;color:#006658}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;text-align:center;white-space:nowrap;font-size:15px}
+th,td{border-bottom:1px solid #d9e3e6;padding:10px 12px}th{background:#eff5f5}tbody th{position:sticky;left:0}thead th{font-size:13px}
+td:last-child{background:#e5f2ea;color:#065949;font-weight:bold}code{background:#eaf2f1;padding:1px 5px;border-radius:4px;font-size:15px}
+ul{padding-left:24px}li{margin-bottom:6px}footer{padding:8px 0 39px}
+@media(max-width:600px){main{padding:0 10px}nav{padding:12px}.lead{margin-top:20px}#display{overflow:auto}#display svg{min-width:515px}button{font-size:14px;padding:8px 11px}.items{gap:7px}h2{font-size:21px}}
+@media print{header,.noprint,.items,button,input,#address,#local,footer{display:none}section{border:0;margin:0;padding:10px 0}.lead{margin:0}body{background:white}main{padding:0}#display svg{max-height:470px}#vars{break-before:page}td,th{padding:6px}.scroll{overflow:visible}#question{break-inside:avoid}}
+</style></head>
+<body><header><nav><a href="https://keirinyoso.adult-bank.jp/">KEIRIN AI 予想</a><span>はじめての観戦　／　図解と練習</span></nav></header>
+<main><div class="lead"><div class="k">7車・9車の練習帳</div>
+<h1>競輪のライン図を作る</h1>
+<p>「1-4-6」と書いてあるとき、番手は何番車でしょうか。左から先頭、番手、三番手の順に読むので、答えは4番車です。数字は車番を表します。</p>
+<p class="tiny">架空の車番で並びの読み方を学ぶ教材です。実際の開催や着順とは無関係です。入力はこの画面内で処理します。</p></div>
+<noscript><section><h2>7車の例</h2><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 694" width="1100" height="694" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" role="img" aria-label="A組は1番車が先頭、4番車が番手、6番車が三番手。B組は2番車が先頭、5番車が番手。C組は3番車が先頭、7番車が番手。"><rect x="0" y="0" width="1100" height="694" rx="0" fill="#f0f5f5"/><rect x="0" y="0" width="1100" height="12" rx="0" fill="#006658"/><text x="37" y="61" fill="#112d42" font-size="33" font-weight="800" text-anchor="start">競輪のラインを読む</text><text x="1060" y="58" fill="#006658" font-size="23" font-weight="700" text-anchor="end">7車  ／  架空の並び</text><text x="39" y="108" fill="#006658" font-size="28" font-weight="700" text-anchor="start">1-4-6 / 2-5 / 3-7</text><text x="1060" y="107" fill="#425e6d" font-size="21" font-weight="600" text-anchor="end">左端が前方</text><rect x="30" y="139" width="1040" height="137" rx="16" fill="#ffffff"/><text x="62" y="201" fill="#006658" font-size="28" font-weight="800" text-anchor="start">A 組</text><text x="63" y="239" fill="#425e6d" font-size="22" font-weight="600" text-anchor="start">3 車</text><rect x="226" y="187" width="404" height="6" rx="0" fill="#b0c6c8"/><circle cx="226" cy="190" r="39" fill="#ffffff" stroke="#38596a" stroke-width="2.5"/><text x="226" y="203" fill="#112d42" font-size="36" font-weight="800" text-anchor="middle">1</text><text x="226" y="262" fill="#112d42" font-size="24" font-weight="700" text-anchor="middle">先頭</text><circle cx="428" cy="190" r="39" fill="#0964bb" stroke="#0964bb" stroke-width="2.5"/><text x="428" y="203" fill="#ffffff" font-size="36" font-weight="800" text-anchor="middle">4</text><text x="428" y="262" fill="#112d42" font-size="24" font-weight="700" text-anchor="middle">番手</text><circle cx="630" cy="190" r="39" fill="#007952" stroke="#007952" stroke-width="2.5"/><text x="630" y="203" fill="#ffffff" font-size="36" font-weight="800" text-anchor="middle">6</text><text x="630" y="262" fill="#112d42" font-size="24" font-weight="700" text-anchor="middle">三番手</text><text x="1035" y="216" fill="#425e6d" font-size="21" font-weight="500" text-anchor="end">番手の後ろに三番手</text><rect x="30" y="289" width="1040" height="137" rx="16" fill="#ffffff"/><text x="62" y="351" fill="#006658" font-size="28" font-weight="800" text-anchor="start">B 組</text><text x="63" y="389" fill="#425e6d" font-size="22" font-weight="600" text-anchor="start">2 車</text><rect x="226" y="337" width="202" height="6" rx="0" fill="#b0c6c8"/><circle cx="226" cy="340" r="39" fill="#142031" stroke="#142031" stroke-width="2.5"/><text x="226" y="353" fill="#ffffff" font-size="36" font-weight="800" text-anchor="middle">2</text><text x="226" y="412" fill="#112d42" font-size="24" font-weight="700" text-anchor="middle">先頭</text><circle cx="428" cy="340" r="39" fill="#ffdb41" stroke="#ffdb41" stroke-width="2.5"/><text x="428" y="353" fill="#112d42" font-size="36" font-weight="800" text-anchor="middle">5</text><text x="428" y="412" fill="#112d42" font-size="24" font-weight="700" text-anchor="middle">番手</text><text x="1035" y="366" fill="#425e6d" font-size="21" font-weight="500" text-anchor="end">先頭と番手</text><rect x="30" y="439" width="1040" height="137" rx="16" fill="#ffffff"/><text x="62" y="501" fill="#006658" font-size="28" font-weight="800" text-anchor="start">C 組</text><text x="63" y="539" fill="#425e6d" font-size="22" font-weight="600" text-anchor="start">2 車</text><rect x="226" y="487" width="202" height="6" rx="0" fill="#b0c6c8"/><circle cx="226" cy="490" r="39" fill="#c62e45" stroke="#c62e45" stroke-width="2.5"/><text x="226" y="503" fill="#ffffff" font-size="36" font-weight="800" text-anchor="middle">3</text><text x="226" y="562" fill="#112d42" font-size="24" font-weight="700" text-anchor="middle">先頭</text><circle cx="428" cy="490" r="39" fill="#ff8b21" stroke="#ff8b21" stroke-width="2.5"/><text x="428" y="503" fill="#112d42" font-size="36" font-weight="800" text-anchor="middle">7</text><text x="428" y="562" fill="#112d42" font-size="24" font-weight="700" text-anchor="middle">番手</text><text x="1035" y="516" fill="#425e6d" font-size="21" font-weight="500" text-anchor="end">先頭と番手</text><text x="37" y="635" fill="#425e6d" font-size="20" font-weight="500" text-anchor="start">各組の前後関係を示す教材です。着順や実在のレースを示すものではありません。</text><text x="37" y="673" fill="#006658" font-size="19" font-weight="700" text-anchor="start">KEIRIN AI 予想   /   keirinyoso.adult-bank.jp/learn/line/</text></svg><p>図を変更するにはJavaScriptを有効にしてください。</p></section></noscript>
+<section id="board" hidden>
+<div class="noprint">
+<label for="line">並びを入力</label>
+<div class="items"><input type="text" id="line" maxlength="75" autocomplete="off" aria-describedby="format" value="1-4-6 / 2-5 / 3-7"><button class="brand" id="go">図に反映</button></div>
+<p id="format" class="tiny">1〜7または1〜9を1回ずつ使います。同じラインは「-」でつなぎ、別の組は「/」または空白で区切ります。全角や丸数字にも対応しています。</p>
+<div class="items examples"><button id="eg0">基本の7車</button><button id="eg1">1と4を交換</button><button id="eg2">4車ラインを含む9車</button><button id="eg3">単騎が2人</button><button id="eg4">9車の基本</button><button id="eg5">もう一つの7車</button></div>
+<div id="notice" role="alert"></div></div>
+<div class="row"><h2 id="figuretitle">車番と役割</h2><label class="noprint"><input type="checkbox" id="hide">役割を隠して出題</label></div>
+<div id="display" tabindex="0" aria-label="ライン図。幅が狭い場合は左右にスクロールできます"></div>
+<p id="text" aria-live="polite"></p>
+<div class="items"><button id="png" class="brand">PNG保存</button><button id="svg">SVG保存</button><button id="copy">共有URLをコピー</button><button id="alt">画像の説明文をコピー</button><button id="pr">印刷</button></div>
+<div id="address"></div><div id="result" class="tiny" role="status"></div>
+<p id="local" class="tiny" hidden>ローカル版です。共有URLはサイトへの設置後に利用できます。</p>
+<div id="question"><div class="k">読み方クイズ</div><div class="row"><h3 id="quiztitle"></h3><button id="another">別の車番で出題</button></div>
+<div class="items" id="answers"></div><div id="response" role="status"></div></div>
+</section>
+<section><div class="k">読み方の基本</div><h2>車番と位置を分けて考える</h2>
+<p>ラインは、レースで連携する選手のまとまりです。この図は1行につき1組。行の上下に順位の意味はありません。実際のレースでは位置が入れ替わることもあります。</p>
+<ul><li><b>先頭</b>　2人以上の組の一番前です。</li><li><b>番手</b>　先頭のすぐ後ろ、左から2人目です。</li><li><b>三番手</b>　番手の後ろ、左から3人目です。</li><li><b>単騎</b>　他の選手とラインを組まずに走る選手です。</li></ul>
+<p class="tiny">参考　<a href="https://www.shonanbank.com/beginner/">平塚競輪の初心者ガイド</a>　／　<a href="https://keirinyoso.adult-bank.jp/glossary">競輪用語集</a></p></section>
+<section id="vars" hidden><div class="k">開発者向けの実験</div><h2>同じ車番でも、並びで入力値が変わる</h2>
+<p>基本の7車で4番車は番手です。先頭の1番車のB回数を12と仮定すると、4番車の <code>line_head_b</code> も12になります。「1と4を交換」を押すと、4番車が先頭になり、この値は4番車自身の例示値である2に変わります。</p>
+<p class="tiny">B回数はバック回数を表します。全員のB回数を車番順に設定します。数値はこの教材専用の架空の値です。車数の違う並びに切り替えると、B回数は初期値に戻ります。</p>
+<label for="backs">1番車から順にB回数を入力</label><div class="items"><input id="backs" maxlength="55" type="text"><button id="bgo">B回数を反映</button></div><div role="status" id="bresult"></div>
+<div class="scroll" tabindex="0" aria-label="特徴量の表"><table><thead><tr><th>車番</th><th>役割</th><th>先頭</th><th>番手</th><th>三番手</th><th>単騎</th><th>人数</th><th>先頭のB</th></tr></thead><tbody id="table"></tbody></table></div>
+<div class="items"><button id="csv">この例のCSVを保存</button></div>
+<p class="tiny">「1」は該当、「0」は非該当です。先頭・番手・三番手・単騎の各列は <code>is_line_head</code>、<code>is_second</code>、<code>is_third</code>、<code>is_solo</code>、人数は <code>line_size</code>、先頭のBは <code>line_head_b</code> です。</p>
+<details><summary>この例で使う計算上の約束</summary>
+<p>単騎は人数1とし、先頭のBには本人のB回数を入れます。4番手以降は4つの役割フラグがすべて0です。</p>
+<p>この表は<a href="https://keirinyoso.adult-bank.jp/model">モデル解説</a>にある6つの項目の意味を例示しています。予測モデルは動作させていません。入力値の変化から勝率や因果関係は分かりません。</p></details>
+</section>
+<footer>このサイトのレース例や検証成績については<a href="https://keirinyoso.adult-bank.jp/methodology">調査・集計方法</a>を参照してください。<a href="https://keirinyoso.adult-bank.jp/tools">ほかの無料ツール</a></footer>
+</main><script>"use strict";
+const ROOT="https://keirinyoso.adult-bank.jp/learn/line/";
+const patterns=["146/25/37","416/25/37","157/39/2468","271/43/6/5","123/456/789","157/24/36"];
+const baseB=[12,7,5,2,0,1,4,8,3];
+const shades=['','#ffffff','#142031','#c62e45','#0964bb','#ffdb41','#007952','#ff8b21','#f09fc2','#734097'];
+const dark='#112d42',teal='#006658',muted='#425e6d';
+const tidy=s=>s.normalize('NFKC').trim();
+function parse(input){
+ const s=tidy(input).replace(/\s*[-‐‑–—ー−]\s*/g,'-').replace(/\s*[/|、,｜]\s*/g,'/').replace(/\s+/g,'/');
+ if(!/^[1-9](?:[-/]?[1-9])*$/.test(s))throw Error('車番は1〜9を使ってください。区切りは「/」、同じラインの中は「-」です。');
+ const rows=s.replaceAll('-','').split('/').map(x=>Array.from(x,Number)),nums=rows.flat();
+ if(![7,9].includes(nums.length))throw Error('7車または9車の並びを入力してください。');
+ if(new Set(nums).size!==nums.length||Math.max(...nums)!==nums.length)throw Error('1〜'+nums.length+'番を、重複や抜けがないように1回ずつ入力してください。');
+ return rows;
+}
+const key=ls=>ls.map(g=>g.join('')).join('/');
+const readable=ls=>ls.map(g=>g.join('-')).join(' / ');
+const anchor=(ls,b)=>'#'+key(ls).replaceAll('/','.')+(b.every((x,i)=>x===baseB[i])?'':'~'+b.join('.'));
+function bcheck(s,n){
+ const parts=tidy(s).split(/[,、\s]+/);
+ if(parts.length!==n||parts.some(x=>!/^\d{1,2}$/.test(x)))throw Error('B回数は1番車から順に0〜99の整数を'+n+'個、カンマ区切りで指定してください。');
+ return parts.map(Number);
+}
+function decodeHash(hash){
+ const m=/^#([1-9.]{7,17})(?:~([0-9.]{13,26}))?$/.exec(hash);
+ if(!m)throw Error('URLの並びを読み取れません。初期例を表示しています。');
+ const ls=parse(m[1].replaceAll('.','/')),n=ls.flat().length;
+ return [ls,m[2]?bcheck(m[2].replaceAll('.',','),n):baseB.slice(0,n)];
+}
+function records(ls,b){
+ return ls.flatMap((g,r)=>g.map((num,i)=>{
+  const solo=g.length===1;
+  const role=solo?'単騎':['先頭','番手','三番手'][i]||((i+1)+'番手');
+  const flags=[+(!solo&&i===0),+(i===1),+(i===2),+solo];
+  return {num,r,i,role,inputs:[...flags,g.length,b[(solo?num:g[0])-1]]};
+ }));
+}
+const describe=ls=>ls.map((g,r)=>String.fromCharCode(65+r)+'組は'+records([g],baseB).map(o=>o.num+'番車が'+o.role).join('、')).join('。')+'。';
+function diagram(ls,hide=false){
+ const n=ls.flat().length,W=1100,H=244+ls.length*150,max=Math.max(3,...ls.map(g=>g.length)),dx=Math.min(202,827/max),rad=Math.min(39,dx*.37);
+ const rect=(x,y,w,h,c,r=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>';
+ const text=(x,y,v,size=23,c=dark,weight=600,a='start')=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+size+'" font-weight="'+weight+'" text-anchor="'+a+'">'+v+'</text>';
+ let s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" role="img" aria-label="'+(hide?readable(ls):describe(ls))+'">';
+ s+=rect(0,0,W,H,'#f0f5f5')+rect(0,0,W,12,teal);
+ s+=text(37,61,'競輪のラインを読む',33,dark,800)+text(1060,58,n+'車  ／  架空の並び',23,teal,700,'end');
+ s+=text(39,108,readable(ls),28,teal,700)+text(1060,107,'左端が前方',21,muted,600,'end');
+ ls.forEach((g,j)=>{
+  const y=139+j*150;
+  s+=rect(30,y,1040,137,'#ffffff',16)+text(62,y+62,String.fromCharCode(65+j)+' 組',28,teal,800)+text(63,y+100,g.length+' 車',22,muted);
+  const cy=y+51;
+  const x0=226;
+  if(g.length>1)s+=rect(x0,cy-3,dx*(g.length-1),6,'#b0c6c8');
+  records([g],baseB).forEach(o=>{
+   const x=x0+o.i*dx;
+   s+='<circle cx="'+x+'" cy="'+cy+'" r="'+rad+'" fill="'+shades[o.num]+'" stroke="'+(o.num===1?'#38596a':shades[o.num])+'" stroke-width="2.5"/>';
+   s+=text(x,cy+13,o.num,36,[1,5,7,8].includes(o.num)?dark:'#ffffff',800,'middle');
+   s+=text(x,y+123,hide?'？':o.role,max>6?21:24,dark,700,'middle');
+  });
+  if(max<=3&&!hide){
+   const info=g.length===1?'単独で走る':g.length===2?'先頭と番手':g.length===3?'番手の後ろに三番手':'後ろまで続く4車';
+   s+=text(1035,y+77,info,21,muted,500,'end');
+  }
+ });
+ s+=text(37,H-59,hide?'各組の車番を左から読み、先頭・番手・三番手・単騎を探してみよう。':'各組の前後関係を示す教材です。着順や実在のレースを示すものではありません。',20,muted,500);
+ s+=text(37,H-21,'KEIRIN AI 予想   /   keirinyoso.adult-bank.jp/learn/line/',19,teal,700);
+ return s+'</svg>';
+}
+
+const el=id=>document.getElementById(id);
+let lines,bs,url,focusNumber=4;
+const drawError=(msg)=>{el('notice').textContent=msg};
+const names=['is_line_head','is_second','is_third','is_solo','line_size','line_head_b'];
+function refresh(write=true){
+ const list=records(lines,bs),hash=anchor(lines,bs)+(el('hide').checked?'!'+focusNumber:'');
+ url=ROOT+hash;
+ if(write){try{history.replaceState(null,'',hash)}catch(e){}}
+ el('line').value=readable(lines);
+ el('backs').value=bs.join(',');el('bresult').textContent='';
+ el('address').textContent=url;
+ el('result').textContent='';
+ el('response').textContent='';
+ el('display').innerHTML=diagram(lines,el('hide').checked);
+ el('text').textContent=el('hide').checked?'左側を前として図を読み、下のクイズに答えましょう。':describe(lines);
+ el('table').innerHTML=list.slice().sort((a,b)=>a.num-b.num).map(o=>'<tr><th>'+o.num+'番</th><td>'+o.role+'</td>'+o.inputs.map(v=>'<td>'+(v===null?'—':v)+'</td>').join('')+'</tr>').join('');
+ el('quiztitle').textContent=focusNumber+'番車はどの位置？';
+ el('answers').innerHTML='';
+ const opts=['先頭','番手','三番手','単騎'];
+ if(lines.some(g=>g.length>3))opts.push('4番手以降');
+ for(const label of opts){
+  const btn=document.createElement('button');btn.textContent=label;
+  btn.onclick=()=>{
+   const o=list.find(x=>x.num===focusNumber);
+   const right=label===(o.i>2?'4番手以降':o.role);
+   el('response').textContent=(right?'正解です。':'もう一度図を見てみましょう。')+focusNumber+'番車は'+String.fromCharCode(65+o.r)+'組の'+o.role+'です。'+(o.role==='単騎'?'ほかの選手と組まずに走ります。':'左から'+(o.i+1)+'人目です。');
+  };
+  el('answers').appendChild(btn);
+ }
+ el('figuretitle').textContent=readable(lines);
+}
+function loadLayout(hash){
+ drawError('');
+ let ask=hash.match(/!([1-9])$/);try{[lines,bs]=decodeHash(hash.replace(/![1-9]$/,'')||'#146.25.37')}catch(e){ask=null;[lines,bs]=decodeHash('#146.25.37');drawError('指定された並びを読み取れないため、7車の見本を表示しています。')}
+ if(ask&&+ask[1]>bs.length)ask=null;focusNumber=ask?+ask[1]:lines[0][1]||lines[0][0];el('hide').checked=!!ask;refresh(false);
+}
+function preset(i){
+ lines=parse(patterns[i]);bs=baseB.slice(0,lines.flat().length);
+ focusNumber=[4,4,8,6,5,5][i];
+ el('hide').checked=false;drawError('');refresh();
+}
+function revise(){
+ try{
+  const lineNew=parse(el('line').value),n=lineNew.flat().length;
+  if(n!==bs.length)bs=baseB.slice(0,n);
+  lines=lineNew;focusNumber=lines[0][1]||lines[0][0];drawError('');refresh();
+ }catch(e){drawError(e.message+' 図は変更前のままです。')}
+}
+el('go').onclick=revise;
+el('line').onkeydown=e=>{if(e.key==='Enter')revise()};
+for(let i=0;i<6;i++)el('eg'+i).onclick=()=>preset(i);
+el('hide').onchange=()=>refresh(true);
+el('another').onclick=()=>{focusNumber=focusNumber%bs.length+1;refresh(true)};
+el('bgo').onclick=()=>{
+ try{bs=bcheck(el('backs').value,bs.length);refresh();el('bresult').textContent='表と共有URLを更新しました。'}
+ catch(e){el('bresult').textContent=e.message}
+};
+function download(obj,filename){
+ const a=document.createElement('a'),href=URL.createObjectURL(obj);a.href=href;a.download=filename;
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),4000);
+}
+function csvText(){
+ const data=records(lines,bs).sort((a,b)=>a.num-b.num).map(o=>[o.num,o.role,bs[o.num-1],...o.inputs].join(','));
+ return '\uFEFF'+['car_no,role,example_b,'+names.join(','),...data].join('\r\n')+'\r\n';
+}
+function idname(){return 'line-'+key(lines).replaceAll('/','-')+(el('hide').checked?'-quiz':'')}
+el('csv').onclick=()=>download(new Blob([csvText()],{type:'text/csv;charset=utf-8'}),idname()+'.csv');
+function svgData(){return new Blob([diagram(lines,el('hide').checked)],{type:'image/svg+xml;charset=utf-8'})}
+el('svg').onclick=()=>download(svgData(),idname()+'.svg');
+el('png').onclick=()=>{
+ const raw=URL.createObjectURL(svgData()),img=new Image(),file=idname()+'.png';
+ img.onload=()=>{
+  try{
+   const c=document.createElement('canvas');c.width=img.naturalWidth*2;c.height=img.naturalHeight*2;
+   c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+   c.toBlob(blob=>{if(blob)download(blob,file);else el('result').textContent='PNGを保存できません。SVGをご利用ください。'},'image/png');
+  }catch(e){el('result').textContent='PNGを保存できません。SVGをご利用ください。'}
+  finally{URL.revokeObjectURL(raw)}
+ };
+ img.onerror=()=>{URL.revokeObjectURL(raw);el('result').textContent='画像を生成できません。SVGをご利用ください。'};
+ img.src=raw;
+};
+async function copy(value){
+ el('address').textContent=value;
+ try{await navigator.clipboard.writeText(value);el('result').textContent='コピーしました。'}
+ catch(e){el('result').textContent='下のテキストを選択してコピーしてください。'}
+}
+el('copy').onclick=()=>copy(url);
+el('alt').onclick=()=>copy(el('hide').checked?'架空の並びの練習問題。'+readable(lines):'競輪の架空の並び。'+describe(lines));
+el('pr').onclick=()=>window.print();
+window.addEventListener('hashchange',()=>loadLayout(location.hash));
+el('local').hidden=location.protocol!=='file:';
+loadLayout(location.hash);
+el('board').hidden=false;el('vars').hidden=false;
+</script></body></html>

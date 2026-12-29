@@ -42,24 +42,24 @@
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <h1 class="logo"><a href="/en/" class="logo-link">🚴 KEIRIN <span>AI</span> 予想</a></h1>
+      <p class="logo"><a href="/en/" class="logo-link">🚴 KEIRIN <span>AI</span> 予想</a></p>
       <p class="tagline">調査・集計方法</p>
     </div>
   </header>
 
   <nav class="container racer-toolbar" aria-label="パンくず">
-    <a href="/en/" class="back-link">← 本日の予想</a>
+    <a href="/en/" class="back-link">← 予想トップ</a>
   </nav>
   <main class="container">
     <article class="racer-profile">
-      <div class="racer-head"><h2>調査・集計方法</h2><p class="dim">データの種類・生成方法・評価方法・限界</p></div>
+      <div class="racer-head"><h1>調査・集計方法</h1><p class="dim">データの種類・生成方法・評価方法・限界</p></div>
     </article>
     <section class="panel">
       <h2>1. データの種類</h2>
       <p>本サイトのデータは、実データ・合成データ・概算値に分かれます。
         出走表や結果は実際の開催のものではありません。</p>
-      <table class="entries"><thead><tr><th>項目</th><th>種別</th><th>出典・生成方法</th></tr></thead><tbody><tr><td>競輪場名・本日の開催グレード</td><td>実データ</td><td>KEIRIN.JP の公開情報</td></tr><tr><td>選手マスタ（級班・脚質・競走得点・決まり手回数・バック回数）</td><td>実データ</td><td>KEIRIN.JP の公開情報</td></tr><tr><td>出走選手の組み合わせ・車番・ライン構成</td><td>合成</td><td>シミュレーションで生成</td></tr><tr><td>着順・3連単払戻・天候・風速</td><td>合成</td><td>シミュレーションで生成</td></tr><tr><td>43競輪場のバンク周長・直線距離</td><td>概算値</td><td>デモ用の概算値（公式値ではありません）</td></tr></tbody></table>
-      <p class="dim">このページの出走選手・車番・ライン構成・AI解説はシミュレーションで生成した架空の出走表であり、実際の開催の出走表・結果ではありません。競輪場・グレードと選手の級班・競走得点などの基本情報のみKEIRIN.JPの公開情報に基づきます。</p>
+      <table class="entries"><thead><tr><th>項目</th><th>種別</th><th>出典・生成方法</th></tr></thead><tbody><tr><td>競輪場名・開催グレード</td><td>合成</td><td>KEIRIN.JP から取得できないためシミュレーションで生成</td></tr><tr><td>選手マスタ（級班・脚質・競走得点・決まり手回数・バック回数）</td><td>実データ</td><td>KEIRIN.JP の公開情報（2026年12月23日時点）</td></tr><tr><td>出走選手の組み合わせ・車番・ライン構成</td><td>合成</td><td>シミュレーションで生成</td></tr><tr><td>着順・3連単払戻・天候・風速</td><td>合成</td><td>シミュレーションで生成</td></tr><tr><td>43競輪場のバンク周長・直線距離</td><td>概算値</td><td>デモ用の概算値（公式値ではありません）</td></tr></tbody></table>
+      <p class="dim">このページの出走選手・車番・ライン構成・AI解説はシミュレーションで生成した架空の出走表であり、実際の開催の出走表・結果ではありません。KEIRIN.JPから開催情報を取得できないため、競輪場の会場・グレードもシミュレーションです。選手の級班・競走得点などの基本情報は2026年12月23日時点の公開情報です。</p>
     </section>
     <section class="panel">
       <h2>2. 合成データの作り方</h2>
@@ -90,13 +90,13 @@
         そのまま再現されている可能性があります。実際の競走結果による独立した評価は
         行っておらず、利用許諾の確認が済むまで実施しません。</p>
     </section>
-    <section class="panel"><h2>関連ページ</h2><ul><li><a href="/en/data-quality.html">データ品質</a></li><li><a href="/en/corrections.html">訂正履歴</a></li><li><a href="/en/tools.html">無料ツール</a></li><li><a href="/en/model.html">AI model guide</a></li><li><a href="/en/changelog.html">モデル・検証値の更新履歴</a></li><li><a href="/en/faq.html">FAQ</a></li></ul></section>
+    <section class="panel"><h2>関連ページ</h2><ul><li><a href="/en/data-quality.html">データ品質</a></li><li><a href="/en/corrections.html">訂正履歴</a></li><li><a href="/en/tools.html">無料ツール</a></li><li><a href="/learn/line/">ライン図の作成・クイズ</a></li><li><a href="/en/model.html">AI model guide</a></li><li><a href="/en/changelog.html">モデル・検証値の更新履歴</a></li><li><a href="/en/faq.html">FAQ</a></li></ul></section>
   </main>
 
   <section class="official-resource-links" aria-label="Official resources"><strong>Official resources</strong><span>Race schedules and official information</span><a href="https://keirin.jp/pc/top" target="_blank" rel="noopener noreferrer">KEIRIN.JP official site</a><a href="https://www.keirin-autorace.or.jp/" target="_blank" rel="noopener noreferrer">JKA Foundation</a></section><footer class="site-footer">
     <div class="container">
       <p>本サイトの予想は機械学習モデルによる参考情報であり、的中を保証するものではありません。車券の購入は20歳以上・自己責任で。</p>
-      <p><a href="/en/" class="back-link">Today's predictions</a>
+      <p><a href="/en/" class="back-link">予想トップ</a>
          <a href="/en/methodology.html" class="back-link">調査・集計方法</a>
          <a href="/en/tools.html" class="back-link">無料ツール</a>
          <a href="/en/corrections.html" class="back-link">訂正履歴</a></p>

@@ -42,21 +42,21 @@
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <h1 class="logo"><a href="/en/" class="logo-link">🚴 KEIRIN <span>AI</span> 予想</a></h1>
+      <p class="logo"><a href="/en/" class="logo-link">🚴 KEIRIN <span>AI</span> 予想</a></p>
       <p class="tagline">データ品質</p>
     </div>
   </header>
 
   <nav class="container racer-toolbar" aria-label="パンくず">
-    <a href="/en/" class="back-link">← 本日の予想</a>
+    <a href="/en/" class="back-link">← 予想トップ</a>
   </nav>
   <main class="container">
     <article class="racer-profile">
-      <div class="racer-head"><h2>データ品質</h2><p class="dim">公開前の検査と既知の制約</p></div>
+      <div class="racer-head"><h1>データ品質</h1><p class="dim">公開前の検査と既知の制約</p></div>
     </article>
     <section class="panel">
       <h2>公開前に行っている検査</h2>
-      <table class="entries"><thead><tr><th>検査</th><th>内容</th><th>方法</th></tr></thead><tbody><tr><td>同日の重複出走</td><td>同じ選手が同じ日に複数の会場・レースへ出走しないこと</td><td>自動テストで検査</td></tr><tr><td>AI解説とライン役割の整合</td><td>解説文の役割の記述が軸選手のデータと一致すること</td><td>自動テストで検査</td></tr><tr><td>合成データの明示</td><td>出走表を持つページに注記があること</td><td>自動テストで検査</td></tr><tr><td>検索エンジン向けの扱い</td><td>合成データを含むページが noindex で、sitemap に載らないこと</td><td>自動テストで検査</td></tr><tr><td>sitemap の上限</td><td>1ファイルあたり10,000URL以内に分割されていること</td><td>自動テストで検査</td></tr></tbody></table>
+      <table class="entries"><thead><tr><th>検査</th><th>内容</th><th>方法</th></tr></thead><tbody><tr><td>同日の重複出走</td><td>同じ選手が同じ日に複数の会場へ出走しないこと（同じ会場の複数レースには出走することがあります）</td><td>自動テストで検査</td></tr><tr><td>AI解説とライン役割の整合</td><td>解説文の役割の記述が軸選手のデータと一致すること</td><td>自動テストで検査</td></tr><tr><td>合成データの明示</td><td>出走表を持つページに注記があること</td><td>自動テストで検査</td></tr><tr><td>検索エンジン向けの扱い</td><td>合成データを含むページが noindex で、sitemap に載らないこと</td><td>自動テストで検査</td></tr><tr><td>sitemap の上限</td><td>1ファイルあたり10,000URL以内に分割されていること</td><td>自動テストで検査</td></tr></tbody></table>
     </section>
     <section class="panel">
       <h2>既知の制約</h2>
@@ -72,13 +72,13 @@
       <h2>誤りを見つけたら</h2>
       <p>修正した内容は<a href="/en/corrections.html">訂正履歴</a>に記録します。</p>
     </section>
-    <section class="panel"><h2>関連ページ</h2><ul><li><a href="/en/methodology.html">調査・集計方法</a></li><li><a href="/en/corrections.html">訂正履歴</a></li><li><a href="/en/tools.html">無料ツール</a></li><li><a href="/en/model.html">AI model guide</a></li><li><a href="/en/changelog.html">モデル・検証値の更新履歴</a></li><li><a href="/en/faq.html">FAQ</a></li></ul></section>
+    <section class="panel"><h2>関連ページ</h2><ul><li><a href="/en/methodology.html">調査・集計方法</a></li><li><a href="/en/corrections.html">訂正履歴</a></li><li><a href="/en/tools.html">無料ツール</a></li><li><a href="/learn/line/">ライン図の作成・クイズ</a></li><li><a href="/en/model.html">AI model guide</a></li><li><a href="/en/changelog.html">モデル・検証値の更新履歴</a></li><li><a href="/en/faq.html">FAQ</a></li></ul></section>
   </main>
 
   <section class="official-resource-links" aria-label="Official resources"><strong>Official resources</strong><span>Race schedules and official information</span><a href="https://keirin.jp/pc/top" target="_blank" rel="noopener noreferrer">KEIRIN.JP official site</a><a href="https://www.keirin-autorace.or.jp/" target="_blank" rel="noopener noreferrer">JKA Foundation</a></section><footer class="site-footer">
     <div class="container">
       <p>本サイトの予想は機械学習モデルによる参考情報であり、的中を保証するものではありません。車券の購入は20歳以上・自己責任で。</p>
-      <p><a href="/en/" class="back-link">Today's predictions</a>
+      <p><a href="/en/" class="back-link">予想トップ</a>
          <a href="/en/methodology.html" class="back-link">調査・集計方法</a>
          <a href="/en/tools.html" class="back-link">無料ツール</a>
          <a href="/en/corrections.html" class="back-link">訂正履歴</a></p>
